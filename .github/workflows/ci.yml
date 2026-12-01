@@ -84,6 +84,9 @@ jobs:
           name: openastro-guide-insight-linux-${{ matrix.arch }}
           path: ${{ env.PACKAGE }}
           if-no-files-found: error
+          # Stored artifacts are billed. The release workflow reads the
+          # packages in the same run, so one day is enough.
+          retention-days: 1
 
   sanitizers:
     name: Linux ASan + UBSan
@@ -196,6 +199,7 @@ jobs:
             vcpkg/buildtrees/*/*.log
             out/build/${{ matrix.preset }}/vcpkg-manifest-install.log
           if-no-files-found: ignore
+          retention-days: 1  # stored artifacts are billed
 
       - name: Build
         run: cmake --build --preset ${{ matrix.preset }}
@@ -236,3 +240,6 @@ jobs:
           name: ${{ matrix.artifact }}
           path: ${{ env.PACKAGE }}
           if-no-files-found: error
+          # Stored artifacts are billed. The release workflow reads the
+          # packages in the same run, so one day is enough.
+          retention-days: 1
